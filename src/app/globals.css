@@ -1,26 +1,566 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Inter:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Apple-inspired Light Palette */
+  --white: #FFFFFF;
+  --background: #FFFFFF;
+  --background-secondary: #F5F5F7;
+  --background-card: #FFFFFF;
+  --surface: #FBFBFD;
+  --text-primary: #1D1D1F;
+  --text-secondary: #6E6E73;
+  --text-muted: #86868B;
+  --accent-blue: #0071E3;
+  --accent-blue-hover: #0077ED;
+  --accent-green: #34C759;
+  --accent-gold: #FF9500;
+  --border: #D2D2D7;
+  --shadow: rgba(0, 0, 0, 0.08);
+
+  /* Legacy variable names mapped to new theme for compatibility */
+  --navy: #1D1D1F;
+  --navy-light: #F5F5F7;
+  --navy-lighter: #D2D2D7;
+  --blue: #0071E3;
+  --blue-light: #0077ED;
+  --blue-dark: #0054A3;
+  --gold: #FF9500;
+  --gold-light: #FFB340;
+  --green: #34C759;
+  --red: #FF3B30;
+  --gray-100: #F5F5F7;
+  --gray-200: #E5E5EA;
+  --gray-400: #86868B;
+  --gray-600: #6E6E73;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", "Inter", sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--background-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Typography Headings */
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.003em;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.002em;
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--accent-blue);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 17px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+  background: var(--accent-blue-hover);
+  transform: scale(1.02);
+}
+
+.btn-gold {
+  background: var(--accent-gold);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-gold:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent-blue);
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 17px;
+  border: 1px solid var(--accent-blue);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: rgba(0, 113, 227, 0.05);
+}
+
+/* Card styles */
+.card {
+  background: var(--background-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px var(--shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
+}
+
+/* Badge styles */
+.badge-bestseller {
+  background: var(--accent-gold);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Pricing card */
+.pricing-card {
+  background: var(--background-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px var(--shadow);
+}
+
+.pricing-card.featured {
+  border: 2px solid var(--accent-blue);
+  transform: scale(1.03);
+}
+
+/* Section Header */
+.section-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-blue), #8E2DE2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.container-custom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s ease;
+}
+
+.navbar.scrolled {
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Footer */
+.footer {
+  background: #1D1D1F;
+  color: #86868B;
+  padding: 60px 0 30px;
+}
+
+.footer a {
+  color: #86868B;
+  transition: color 0.2s;
+}
+
+.footer a:hover {
+  color: white;
+}
+
+.footer-divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 40px 0 20px;
+}
+
+/* Exam UI */
+.exam-option {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.exam-option:hover {
+  background: #F5F5F7;
+  border-color: var(--accent-blue);
+}
+
+.exam-option.selected {
+  background: var(--accent-blue);
+  color: white;
+  border-color: var(--accent-blue);
+}
+
+.exam-option.correct {
+  background: #D1FAE5;
+  border-color: #34C759;
+  color: #065F46;
+}
+
+.exam-option.incorrect {
+  background: #FEE2E2;
+  border-color: #FF3B30;
+  color: #991B1B;
+}
+
+/* Animated Pulse for Timer */
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); color: #FF3B30; }
+}
+
+.timer-critical {
+  animation: pulse-red 1s infinite shadow;
+  color: #FF3B30;
+  font-weight: 700;
+}
+
+/* Dashboard Sidebar */
+.dashboard-sidebar {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  border-right: 1px solid var(--border);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+.sidebar-item-active {
+  background: #EBF4FF;
+  border-left: 4px solid var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+/* Progress Bar */
+.progress-track {
+  background: #E5E5EA;
+  border-radius: 10px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: var(--accent-blue);
+  height: 100%;
+  transition: width 0.5s ease-out;
+}
+
+/* Testimonials */
+.testimonial-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+/* ═══════════════════════════════════════════
+   CHAPTER NOTES — Premium Reading Experience
+   ═══════════════════════════════════════════ */
+.chapter-notes {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  line-height: 1.8;
+  color: #1D1D1F;
+  font-size: 15.5px;
+}
+
+.chapter-notes p {
+  margin-bottom: 1rem;
+  color: #333336;
+}
+
+.chapter-notes h2 { 
+  font-size: 1.75rem; 
+  font-weight: 800; 
+  color: #1D1D1F;
+  margin-bottom: 1rem; 
+  margin-top: 2.5rem;
+  letter-spacing: -0.025em;
+  border-bottom: 2px solid #E5E5EA;
+  padding-bottom: 0.5rem;
+}
+
+.chapter-notes h2:first-child {
+  margin-top: 0;
+}
+
+.chapter-notes h3 { 
+  font-size: 1.25rem; 
+  font-weight: 700; 
+  color: #0071E3;
+  margin-top: 2rem; 
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chapter-notes h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #424245;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.chapter-notes p.intro {
+  font-size: 1.1rem;
+  color: #424245;
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+  font-style: italic;
+  border-left: 4px solid #D2D2D7;
+  padding: 12px 0 12px 1.25rem;
+  background: #FAFAFA;
+  border-radius: 0 12px 12px 0;
+}
+
+/* Unordered Lists */
+.chapter-notes ul { 
+  list-style: none; 
+  padding: 0; 
+  margin-bottom: 1.25rem;
+}
+
+.chapter-notes ul li { 
+  padding: 9px 0 9px 22px; 
+  position: relative; 
+  border-bottom: 1px solid #F0F0F2;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.chapter-notes ul li:last-child {
+  border-bottom: none;
+}
+
+.chapter-notes ul li::before { 
+  content: "•"; 
+  color: #0071E3; 
+  position: absolute; 
+  left: 0; 
+  font-weight: 900;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.chapter-notes strong {
+  color: #1D1D1F;
+  font-weight: 700;
+}
+
+/* Highlight / Key Concept Box */
+.highlight-box { 
+  background: linear-gradient(135deg, #FFF9E6, #FFF5D6); 
+  border-left: 5px solid #FF9500;
+  padding: 1.25rem 1.5rem; 
+  border-radius: 12px; 
+  margin: 1.5rem 0;
+  box-shadow: 0 2px 8px rgba(255,149,0,0.06);
+}
+
+.highlight-box strong {
+  color: #8B5000;
+}
+
+.highlight-box ul { margin-bottom: 0; }
+.highlight-box ul li { border-bottom: 1px solid rgba(255, 149, 0, 0.1); font-size: 14px; }
+.highlight-box ul li:last-child { border-bottom: none; }
+.highlight-box ul li::before { color: #FF9500; }
+
+/* Key Concept box (used in some notes) */
+.key-box {
+  background: linear-gradient(135deg, #FFF9E6, #FFF5D6);
+  border-left: 5px solid #FF9500;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  margin: 1.5rem 0;
+}
+
+.key-box h3 {
+  color: #8B5000;
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+
+/* Formula Box */
+.formula-box {
+  background: linear-gradient(135deg, #F0F7FF, #E8F0FF);
+  border-left: 5px solid #0071E3;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  margin: 1.5rem 0;
+  box-shadow: 0 2px 8px rgba(0,113,227,0.06);
+}
+
+.formula-box h3 {
+  color: #0054A3;
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+
+/* Exam Tips */
+.exam-tips { 
+  margin: 1rem 0 !important;
+}
+
+.exam-tips li { 
+  background: linear-gradient(135deg, #F0F7FF, #E8EFFF); 
+  border-radius: 12px;
+  padding: 12px 18px 12px 18px !important; 
+  margin: 8px 0; 
+  border: 1px solid #D0E7FF !important;
+  border-bottom: 1px solid #D0E7FF !important;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.exam-tips li::before { content: "" !important; display: none !important; }
+
+/* Note Header */
+.note-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #E5E5EA;
+}
+
+.badge { 
+  background: linear-gradient(135deg, #EBF4FF, #E0ECFF); 
+  color: #0071E3; 
+  padding: 6px 16px; 
+  border-radius: 20px; 
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.updated { 
+  font-size: 0.8rem; 
+  color: #86868B; 
+  font-weight: 500;
+}
+
+/* Ordered Lists (Quick Revision) */
+.chapter-notes ol {
+  counter-reset: rev-counter;
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1.25rem;
+}
+
+.chapter-notes ol li {
+  counter-increment: rev-counter;
+  padding: 10px 0 10px 32px;
+  position: relative;
+  border-bottom: 1px solid #F0F0F2;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.chapter-notes ol li:last-child {
+  border-bottom: none;
+}
+
+.chapter-notes ol li::before {
+  content: counter(rev-counter);
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #F5F5F7;
+  color: #86868B;
+  font-weight: 700;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 22px;
+}
+
+/* Print Styles */
+@media print {
+  aside, nav, .no-print, button { display: none !important; }
+  main { padding: 0 !important; }
+  .chapter-notes { font-size: 12px !important; }
+  .highlight-box, .formula-box, .key-box { break-inside: avoid; }
 }
