@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "name": "nism-prep-static",
+  "builds": [
+    { "src": "*.html", "use": "@vercel/static" },
+    { "src": "package.json", "use": "@vercel/next" }
+  ],
+  "routes": [
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/dashboard", "dest": "/dashboard.html" },
+    { "src": "/checkout", "dest": "/checkout.html" },
+    { "src": "/final-mock-test", "dest": "/final-mock-test.html" },
+    { "src": "/module-(.*)", "dest": "/module-$1.html" }
+  ]
+}
