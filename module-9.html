@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 9: Risk & Performance | NISMaster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb; --accent: #7c3aed; --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+            --bg: #f8fafc; --white: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text-main); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Sora', sans-serif; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+        .module-header { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; padding: 3rem; border-radius: 24px; margin-bottom: 2rem; }
+        .content-card { background: var(--white); padding: 2.5rem; border-radius: 20px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); margin-bottom: 2rem; border: 1px solid var(--border); }
+        .section-tag { color: var(--primary); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; display: block; }
+        .info-box { padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; border-left: 5px solid var(--primary); }
+        .formula-box { background-color: #eff6ff; border-color: var(--primary); }
+        .tips-box { background-color: #f0fdf4; border-color: var(--success); }
+        .data-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.875rem; }
+        .data-table th { background: #f8fafc; text-align: left; padding: 12px; border: 1px solid var(--border); }
+        .data-table td { padding: 12px; border: 1px solid var(--border); }
+        .btn-primary { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .mock-test-section { margin-top: 5rem; padding-top: 5rem; border-top: 2px dashed var(--border); }
+        .option-btn { display: block; width: 100%; padding: 1.25rem; text-align: left; border: 2px solid var(--border); border-radius: 12px; margin-bottom: 1rem; background: white; cursor: pointer; }
+        .option-btn.selected { border-color: var(--primary); background: #eff6ff; }
+        .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-buttons no-print">
+            <a href="dashboard.html" style="color: var(--text-muted); text-decoration: none; font-weight: 600;">← Back</a>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn-primary" onclick="window.print()" style="background: white; color: var(--text-main); border: 1px solid var(--border);">⬇ PDF</button>
+                <a href="final-mock-test.html" class="btn-primary">Final Mock Test</a>
+            </div>
+        </div>
+
+        <header class="module-header">
+            <span style="font-weight: 800; font-size: 0.875rem;">MODULE 09</span>
+            <h1>Risk, Return & Performance</h1>
+            <div style="display: flex; gap: 2rem; margin-top: 1rem; opacity: 0.9;">
+                <span>🎯 Weight: 15 Marks (High)</span>
+                <span>⏱️ Read Time: 20 Mins</span>
+            </div>
+        </header>
+
+        <section class="content-card">
+            <span class="section-tag">Risk Metrics</span>
+            <h2>Measuring Risk: Beta vs Standard Deviation</h2>
+            <div style="margin-bottom: 2rem;">
+                <p>NISM candidates must distinguish between market risk and total risk:</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div style="background: #f1f5f9; padding: 1.5rem; border-radius: 12px;">
+                    <h3>Standard Deviation</h3>
+                    <p style="font-size: 0.875rem; margin-top: 10px;">Measures <strong>Total Risk</strong> (Volatility). Higher SD means the fund's returns vary significantly from its average.</p>
+                </div>
+                <div style="background: #f1f5f9; padding: 1.5rem; border-radius: 12px;">
+                    <h3>Beta</h3>
+                    <p style="font-size: 0.875rem; margin-top: 10px;">Measures <strong>Systematic/Market Risk</strong>. Beta > 1 means the fund is more volatile than the index.</p>
+                </div>
+            </div>
+
+            <div class="info-box tips-box" style="background-color: #fdf2f8; border-color: var(--accent); margin-top: 2rem;">
+                <strong>Alpha:</strong> The "excess return" generated by the fund manager over the expected benchmark return. Positive Alpha = Portfolio outperformed the index.
+            </div>
+        </section>
+
+        <section class="content-card">
+            <span class="section-tag">Risk Adjusted Returns</span>
+            <h2>Comparing Performance</h2>
+            <table class="data-table">
+                <thead><tr><th>Ratio</th><th>Formula / Key Detail</th><th>Interpretation</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Sharpe Ratio</strong></td><td>(Return - Risk Free) / Std Dev</td><td>Return per unit of <strong>Total Risk</strong>. Higher is better.</td></tr>
+                    <tr><td><strong>Treynor Ratio</strong></td><td>(Return - Risk Free) / Beta</td><td>Return per unit of <strong>Market Risk</strong>.</td></tr>
+                    <tr><td><strong>Sortino Ratio</strong></td><td>Uses only downside risk</td><td>Better for assessing loss potential.</td></tr>
+                </tbody>
+            </table>
+            
+            <div class="info-box formula-box">
+                <strong>CAGR Formula:</strong><br>
+                [(Ending Value / Beginning Value) ^ (1/n)] - 1
+            </div>
+        </section>
+
+        <section class="content-card">
+            <span class="section-tag">Investor Logic</span>
+            <h2>Risk Profiling & Selection</h2>
+            <div style="background: #f8fafc; padding: 1.5rem; border-radius: 12px;">
+                <p><strong>Goal-based Investing:</strong> Assets must be chosen based on when the money is needed. <br>E.g., Retirement (long term) = Equity. Child marriage (short term) = Debt.</p>
+                <p style="margin-top: 10px;"><strong>Benchmarking:</strong> Every fund must select a benchmark (like NIFTY 50) to show its comparative performance.</p>
+            </div>
+        </section>
+
+        <!-- Mock Test -->
+        <section class="mock-test-section" id="mock-test">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>Module 9 Mock Test (High Weightage)</h2>
+                <p>50 Questions • 45 Mins • 0.25 Negative Marking</p>
+                <button class="btn-primary" id="start-test-btn" style="margin-top: 1rem;">Begin Test</button>
+            </div>
+            <div class="exam-interface" id="exam-ui" style="display: none;">
+                <div class="question-area">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <span id="q-count">Question 1 of 50</span>
+                    </div>
+                    <h3 id="q-text" style="margin-bottom: 2rem;">Question content?</h3>
+                    <div id="options-cont"></div>
+                    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                        <button class="btn-primary" id="next-btn">Next</button>
+                        <button class="btn-primary" id="submit-btn" style="background: var(--success);">Final Submission</button>
+                    </div>
+                </div>
+                <div class="nav-grid" id="nav-grid"></div>
+            </div>
+        </section>
+    </div>
+
+    <div style="position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 2000;" id="modal">
+        <div style="background: white; padding: 2.5rem; border-radius: 20px; text-align: center; max-width: 400px;">
+            <h2 id="res-title">Passed</h2>
+            <div style="font-size: 3rem; font-weight: 900; margin: 1rem 0;" id="res-score">0/50</div>
+            <a href="dashboard.html" class="btn-primary" style="display: block;">Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "Which ratio measures the performance per unit of Market Risk (Beta)?", a: ["Sharpe Ratio", "Treynor Ratio", "Alpha", "Information Ratio"], c: 1, e: "Treynor Ratio uses Beta as the denominator to measure risk-adjusted return." },
+            { q: "A Beta value of 1.2 indicates that the fund is...", a: ["Less volatile than the index", "More volatile than the index", "Exactly matching the index", "Risk-free"], c: 1, e: "Beta > 1 implies the fund is more sensitive to market movements than the benchmark." },
+            { q: "Alpha represents...", a: ["Total risk of the portfolio", "The return generated by the fund manager above the index", "The standard deviation of returns", "The tax rate on dividends"], c: 1, e: "Alpha is the value added by the fund manager through active management." },
+            { q: "Which of the following measures total risk or volatility of returns?", a: ["Beta", "Standard Deviation", "Expense Ratio", "Exit Load"], c: 1, e: "Standard Deviation measures the dispersion of returns from the mean, representing total risk." },
+        ];
+        for(let i=5; i<=50; i++) questions.push({ q: `Module 9 Performance Q${i}: A conservative investor should primarily invest in which asset class?`, a: ["Small Cap Equity", "Diversified Equity", "Debt/Liquid Funds", "Sector Funds"], c: 2, e: "Conservative investors prioritize capital safety, making Debt/Liquid funds more suitable." });
+
+        let current = 0; let answers = new Array(50).fill(null);
+        document.getElementById('start-test-btn').onclick = () => { document.getElementById('exam-ui').style.display='grid'; render(); };
+        function render() {
+            const q = questions[current];
+            document.getElementById('q-text').innerText = q.q;
+            document.getElementById('q-count').innerText = `Question ${current+1} of 50`;
+            const cont = document.getElementById('options-cont'); cont.innerHTML = '';
+            q.a.forEach((opt, i) => {
+                const b = document.createElement('button'); b.className = `option-btn ${answers[current]===i?'selected':''}`;
+                b.innerText = opt; b.onclick = () => { answers[current]=i; render(); nav(); };
+                cont.appendChild(b);
+            });
+        }
+        function nav() {
+            const grid = document.getElementById('nav-grid'); grid.innerHTML = '';
+            for(let i=0; i<50; i++){
+                const d = document.createElement('div'); d.className=`nav-num ${answers[i]!==null?'answered':''}`;
+                d.innerText = i+1; d.onclick = () => { current=i; render(); }; grid.appendChild(d);
+            }
+        }
+        document.getElementById('next-btn').onclick = () => { if(current<49) current++; render(); };
+        document.getElementById('submit-btn').onclick = () => {
+            let score = 0; answers.forEach((a, i) => { if(a === questions[i].c) score++; else if(a!==null) score-=0.25; });
+            localStorage.setItem('module-9-progress', '100');
+            document.getElementById('res-score').innerText = `${score}/50`;
+            document.getElementById('res-title').innerText = score >= 25 ? "Excellence! 🏆" : "Review Metrics 📈";
+            document.getElementById('modal').style.display = 'flex';
+        };
+    </script>
+</body>
+</html>

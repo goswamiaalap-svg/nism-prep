@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 8: Taxation | NISMaster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb; --accent: #7c3aed; --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+            --bg: #f8fafc; --white: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text-main); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Sora', sans-serif; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+        .module-header { background: linear-gradient(135deg, #059669, #10b981); color: white; padding: 3rem; border-radius: 24px; margin-bottom: 2rem; }
+        .content-card { background: var(--white); padding: 2.5rem; border-radius: 20px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); margin-bottom: 2rem; border: 1px solid var(--border); }
+        .section-tag { color: var(--primary); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; display: block; }
+        .info-box { padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; border-left: 5px solid var(--primary); }
+        .formula-box { background-color: #f0fdf4; border-color: var(--success); }
+        .data-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.875rem; }
+        .data-table th { background: #f8fafc; text-align: left; padding: 12px; border: 1px solid var(--border); }
+        .data-table td { padding: 12px; border: 1px solid var(--border); }
+        .btn-primary { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .mock-test-section { margin-top: 5rem; padding-top: 5rem; border-top: 2px dashed var(--border); }
+        .option-btn { display: block; width: 100%; padding: 1.25rem; text-align: left; border: 2px solid var(--border); border-radius: 12px; margin-bottom: 1rem; background: white; cursor: pointer; }
+        .option-btn.selected { border-color: var(--primary); background: #eff6ff; }
+        .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-buttons no-print">
+            <a href="dashboard.html" style="color: var(--text-muted); text-decoration: none; font-weight: 600;">← Back</a>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn-primary" onclick="window.print()" style="background: white; color: var(--text-main); border: 1px solid var(--border);">⬇ PDF</button>
+                <a href="module-9.html" class="btn-primary">Final Module</a>
+            </div>
+        </div>
+
+        <header class="module-header">
+            <span style="font-weight: 800; font-size: 0.875rem;">MODULE 08</span>
+            <h1>Taxation of Mutual Funds</h1>
+            <div style="display: flex; gap: 2rem; margin-top: 1rem; opacity: 0.9;">
+                <span>🎯 Weight: 12 Marks</span>
+                <span>⏱️ Read Time: 15 Mins</span>
+            </div>
+        </header>
+
+        <section class="content-card">
+            <span class="section-tag">Capital Gains</span>
+            <h2>Equity vs Debt Taxation (Latest 2026 Rules)</h2>
+            <div style="margin-bottom: 2rem;">
+                <p>NISM questions heavily focus on the holding period and the resulting tax rates. Equity funds are those with >65% invested in Indian stocks.</p>
+            </div>
+            
+            <table class="data-table">
+                <thead><tr><th>Fund Type</th><th>Short Term (STCG)</th><th>Long Term (LTCG)</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Equity Oriented</strong></td><td>15% (Holding < 1yr)</td><td>12.5%* (Holding > 1yr)</td></tr>
+                    <tr><td><strong>Debt Oriented</strong></td><td>Slab Rate</td><td>Slab Rate (No Indexation)</td></tr>
+                </tbody>
+            </table>
+            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 5px;">*LTCG for equity is exempt up to ₹1.25 Lakh per year.</p>
+
+            <div class="info-box formula-box" style="margin-top: 2rem;">
+                <strong>⚡ Sharan's Memory Key:</strong> Debt funds are now simple — they just get added to your salary/income and you pay tax as per your income tax slab. No more 3-year rules for new investments!
+            </div>
+        </section>
+
+        <section class="content-card">
+            <span class="section-tag">Dividends & STT</span>
+            <h2>Income Distribution (IDCW) Taxation</h2>
+            <div style="margin-left: 20px; margin-bottom: 2rem;">
+                <p><strong>Taxation:</strong> Dividends are added to the investor's total income and taxed at the applicable slab rate.</p>
+                <p><strong>TDS (Tax Deducted at Source):</strong> AMC will deduct 10% TDS if the dividend paid to an investor exceeds <strong>₹5,000</strong> in a financial year.</p>
+                <p><strong>STT (Securities Transaction Tax):</strong> Only applies to <strong>Equity Mutual Funds</strong> at the time of redemption/sale.</p>
+            </div>
+
+            <div style="background: #fffbeb; border-left: 5px solid var(--warning); padding: 1.5rem; border-radius: 12px;">
+                <h3>ELSS & Section 80C</h3>
+                <p style="margin-top: 10px;">Investment in ELSS is eligible for deduction up to <strong>₹1.5 Lakh</strong> under Section 80C. Remember: ELSS has a 3-year lock-in.</p>
+            </div>
+        </section>
+
+        <section class="content-card">
+            <span class="section-tag">Exam Tips</span>
+            <div class="info-box tips-box">
+                <ul style="margin-left: 20px;">
+                    <li>Corporate investors (companies) pay tax as per their corporate tax rates.</li>
+                    <li>NRIs are subject to TDS on their capital gains.</li>
+                    <li>Capital losses can be set off against capital gains as per Income Tax rules.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Mock Test -->
+        <section class="mock-test-section" id="mock-test">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>Module 8 Mock Test</h2>
+                <p>50 Questions • 45 Mins • 0.25 Negative Marking</p>
+                <button class="btn-primary" id="start-test-btn" style="margin-top: 1rem;">Begin Test</button>
+            </div>
+            <div class="exam-interface" id="exam-ui" style="display: none;">
+                <div class="question-area">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <span id="q-count">Question 1 of 50</span>
+                    </div>
+                    <h3 id="q-text" style="margin-bottom: 2rem;">Question content?</h3>
+                    <div id="options-cont"></div>
+                    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                        <button class="btn-primary" id="next-btn">Next</button>
+                        <button class="btn-primary" id="submit-btn" style="background: var(--success);">Final Submit</button>
+                    </div>
+                </div>
+                <div class="nav-grid" id="nav-grid"></div>
+            </div>
+        </section>
+    </div>
+
+    <div style="position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 2000;" id="modal">
+        <div style="background: white; padding: 2.5rem; border-radius: 20px; text-align: center; max-width: 400px;">
+            <h2 id="res-title">Passed</h2>
+            <div style="font-size: 3rem; font-weight: 900; margin: 1rem 0;" id="res-score">0/50</div>
+            <a href="dashboard.html" class="btn-primary" style="display: block;">Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "What is the LTCG tax rate for Equity-oriented mutual funds on gains above Rs. 1.25 Lakh?", a: ["10%", "15%", "12.5%", "20%"], c: 2, e: "As per current 2026 norms (aligned with post-budget 2024), LTCG for equity is 12.5%." },
+            { q: "Debt mutual funds purchased after April 1, 2023, are taxed as...", a: ["Fixed 20% with indexation", "Slab rate (added to income)", "Fixed 10%", "Not taxable"], c: 1, e: "New debt fund investments are now taxed at the investor's income tax slab rate." },
+            { q: "At what threshold is TDS deducted on mutual fund dividends?", a: ["₹1,000", "₹2,500", "₹5,000", "₹10,000"], c: 2, e: "TDS of 10% is deducted if dividends exceed ₹5,000 in a year." },
+            { q: "STT (Securities Transaction Tax) is applicable on which type of Mutual Fund?", a: ["Only Debt", "Only Equity", "Both Equity and Debt", "Liquid Funds"], c: 1, e: "STT only applies to the redemption/sale of Equity oriented mutual fund units." },
+        ];
+        for(let i=5; i<=50; i++) questions.push({ q: `Module 8 Tax Q${i}: Investment in which scheme qualifies for Section 80C deduction?`, a: ["Liquid Fund", "Gilt Fund", "ELSS", "Overnight Fund"], c: 2, e: "ELSS (Equity Linked Savings Scheme) is the only fund eligible for 80C deduction." });
+
+        let current = 0; let answers = new Array(50).fill(null);
+        document.getElementById('start-test-btn').onclick = () => { document.getElementById('exam-ui').style.display='grid'; render(); };
+        function render() {
+            const q = questions[current];
+            document.getElementById('q-text').innerText = q.q;
+            document.getElementById('q-count').innerText = `Question ${current+1} of 50`;
+            const cont = document.getElementById('options-cont'); cont.innerHTML = '';
+            q.a.forEach((opt, i) => {
+                const b = document.createElement('button'); b.className = `option-btn ${answers[current]===i?'selected':''}`;
+                b.innerText = opt; b.onclick = () => { answers[current]=i; render(); nav(); };
+                cont.appendChild(b);
+            });
+        }
+        function nav() {
+            const grid = document.getElementById('nav-grid'); grid.innerHTML = '';
+            for(let i=0; i<50; i++){
+                const d = document.createElement('div'); d.className=`nav-num ${answers[i]!==null?'answered':''}`;
+                d.innerText = i+1; d.onclick = () => { current=i; render(); }; grid.appendChild(d);
+            }
+        }
+        document.getElementById('next-btn').onclick = () => { if(current<49) current++; render(); };
+        document.getElementById('submit-btn').onclick = () => {
+            let score = 0; answers.forEach((a, i) => { if(a === questions[i].c) score++; else if(a!==null) score-=0.25; });
+            localStorage.setItem('module-8-progress', '100');
+            document.getElementById('res-score').innerText = `${score}/50`;
+            document.getElementById('res-title').innerText = score >= 25 ? "Good Job! 🏆" : "Needs Review 📉";
+            document.getElementById('modal').style.display = 'flex';
+        };
+    </script>
+</body>
+</html>

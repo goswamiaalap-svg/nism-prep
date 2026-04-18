@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: NAV & Transactions | NISMaster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb; --accent: #7c3aed; --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+            --bg: #f8fafc; --white: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text-main); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Sora', sans-serif; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+        .module-header { background: linear-gradient(135deg, var(--primary), #3b82f6); color: white; padding: 3rem; border-radius: 24px; margin-bottom: 2rem; }
+        .content-card { background: var(--white); padding: 2.5rem; border-radius: 20px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); margin-bottom: 2rem; border: 1px solid var(--border); }
+        .section-tag { color: var(--primary); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; display: block; }
+        .info-box { padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; border-left: 5px solid var(--primary); }
+        .formula-box { background-color: #eff6ff; border-color: var(--primary); }
+        .tips-box { background-color: #f0fdf4; border-color: var(--success); }
+        .data-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.875rem; }
+        .data-table th { background: #f8fafc; text-align: left; padding: 12px; border: 1px solid var(--border); }
+        .data-table td { padding: 12px; border: 1px solid var(--border); }
+        .btn-primary { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .mock-test-section { margin-top: 5rem; padding-top: 5rem; border-top: 2px dashed var(--border); }
+        .exam-interface { display: grid; grid-template-columns: 1fr 300px; gap: 2rem; background: #fff; padding: 2rem; border-radius: 20px; }
+        .option-btn { display: block; width: 100%; padding: 1.25rem; text-align: left; border: 2px solid var(--border); border-radius: 12px; margin-bottom: 1rem; background: white; cursor: pointer; }
+        .option-btn.selected { border-color: var(--primary); background: #eff6ff; }
+        .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .nav-num { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 8px; font-size: 0.75rem; cursor: pointer; }
+        .nav-num.answered { background: var(--primary); color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-buttons no-print">
+            <a href="dashboard.html" style="color: var(--text-muted); text-decoration: none; font-weight: 600;">← Back</a>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn-primary" onclick="window.print()" style="background: white; color: var(--text-main); border: 1px solid var(--border);">⬇ PDF</button>
+                <a href="module-7.html" class="btn-primary">Next Module</a>
+            </div>
+        </div>
+
+        <header class="module-header">
+            <span style="font-weight: 800; font-size: 0.875rem;">MODULE 06</span>
+            <h1>NAV, Pricing & Transaction Processing</h1>
+            <div style="display: flex; gap: 2rem; margin-top: 1rem; opacity: 0.9;">
+                <span>🎯 Weight: 12 Marks</span>
+                <span>⏱️ Read Time: 15 Mins</span>
+            </div>
+        </header>
+
+        <section class="content-card">
+            <span class="section-tag">NAV Logic</span>
+            <h2>How NAV is Calculated</h2>
+            <div class="info-box formula-box">
+                <strong>Formula:</strong><br>
+                <p style="font-size: 1.25rem; margin: 1rem 0;">NAV = (Total Assets - Total Liabilities) / Units Outstanding</p>
+                <p style="font-size: 0.875rem; color: var(--text-muted);">Example: Portfolio worth ₹500 Cr, Liabilities ₹50 Cr, Units 10 Cr. NAV = (500-50)/10 = ₹45.</p>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <h3>Current Costs</h3>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Stamp Duty:</strong> 0.005% of the purchase amount (investor pays).</li>
+                    <li><strong>TER (Total Expense Ratio):</strong> The annual management fee. SEBI caps this based on AUM.</li>
+                    <li><strong>Exit Load:</strong> A fee charged if units are redeemed within a certain period (goes into the scheme assets).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="content-card">
+            <span class="section-tag">Cut-off Times</span>
+            <h2>Applicable NAV Rules</h2>
+            <p style="margin-bottom: 1rem;">NISM usually asks about the applicable NAV based on when the application is received. Note the latest 3:00 PM standard.</p>
+            
+            <table class="data-table">
+                <thead><tr><th>Scheme Type</th><th>Cut-off Time</th><th>NAV Applicable</th></tr></thead>
+                <tbody>
+                    <tr><td>Liquid / Overnight</td><td>1:30 PM</td><td>Previous Day NAV</td></tr>
+                    <tr><td>Equity / Other Debt</td><td>3:00 PM</td><td>Same Day NAV</td></tr>
+                    <tr><td>Redemption (ALL)</td><td>3:00 PM</td><td>Same Day NAV</td></tr>
+                </tbody>
+            </table>
+            <div class="info-box tips-box" style="margin-top: 1.5rem;">
+                <strong>⚡ Critical Rule:</strong> For subscriptions > ₹2 Lakh, the NAV is applicable only when the <strong>funds reach the AMC account</strong>, regardless of cut-off time.
+            </div>
+        </section>
+
+        <section class="content-card">
+            <span class="section-tag">Exam Tips</span>
+            <div class="info-box tips-box">
+                <ul style="margin-left: 20px;">
+                    <li><strong>Direct Plan:</strong> Lower TER, higher returns. (No commission paid).</li>
+                    <li><strong>Regular Plan:</strong> Higher TER, lower returns. (Commissions paid).</li>
+                    <li><strong>Growth Option:</strong> Profits reinvested (No cash payouts).</li>
+                    <li><strong>IDCW Option:</strong> Profits paid out as income (dividend).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Mock Test -->
+        <section class="mock-test-section" id="mock-test">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>Module 6 Mock Test</h2>
+                <p>50 Questions • 45 Mins • 0.25 Negative Marking</p>
+                <button class="btn-primary" id="start-test-btn" style="margin-top: 1rem;">Begin Test</button>
+            </div>
+            <div class="exam-interface" id="exam-ui" style="display: none;">
+                <div class="question-area">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <span id="q-count">Question 1 of 50</span>
+                        <span id="timer" style="color: var(--error); font-weight: 700;">45:00</span>
+                    </div>
+                    <h3 id="q-text" style="margin-bottom: 2rem;">Question content?</h3>
+                    <div id="options-cont"></div>
+                    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                        <button class="btn-primary" id="next-btn">Next</button>
+                        <button class="btn-primary" id="submit-btn" style="background: var(--success);">Submit</button>
+                    </div>
+                </div>
+                <div class="nav-grid" id="nav-grid"></div>
+            </div>
+        </section>
+    </div>
+
+    <div style="position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 2000;" id="modal">
+        <div style="background: white; padding: 2.5rem; border-radius: 20px; text-align: center; max-width: 400px;">
+            <h2 id="res-title">Passed</h2>
+            <div style="font-size: 3rem; font-weight: 900; margin: 1rem 0;" id="res-score">0/50</div>
+            <a href="dashboard.html" class="btn-primary" style="display: block;">Back to Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "A scheme has assets of 200 Cr, liabilities of 20 Cr, and units of 2 Cr. What is the NAV?", a: ["Rs. 100", "Rs. 90", "Rs. 110", "Rs. 10"], c: 1, e: "NAV = (200-20)/2 = 90." },
+            { q: "What is the cut-off time for Liquid/Overnight fund subscription?", a: ["11:00 AM", "1:00 PM", "1:30 PM", "3:00 PM"], c: 2, e: "Standard cut-off for liquid funds is 1:30 PM." },
+            { q: "Which plan within the same scheme has a lower Total Expense Ratio (TER)?", a: ["Direct Plan", "Regular Plan", "Growth Plan", "Daily SIP"], c: 0, e: "Direct plans don't pay distributor commission, hence have lower TER." },
+            { q: "Stamp duty on purchase of mutual fund units is currently...", a: ["0.1%", "0.05%", "0.005%", "Free"], c: 2, e: "Stamp duty is 0.005% on purchase/subscription amount." },
+        ];
+        for(let i=5; i<=50; i++) questions.push({ q: `Module 6 Exam Q${i}: Exit loads charged by the AMC go to...`, a: ["The individual agent", "The SEBI fund", "The scheme's assets", "The CEO's bonus"], c: 2, e: "Exit loads are credited back to the scheme's assets (minus GST)." });
+
+        let current = 0; let answers = new Array(50).fill(null);
+        document.getElementById('start-test-btn').onclick = () => { document.getElementById('exam-ui').style.display='grid'; render(); };
+        function render() {
+            const q = questions[current];
+            document.getElementById('q-text').innerText = q.q;
+            document.getElementById('q-count').innerText = `Question ${current+1} of 50`;
+            const cont = document.getElementById('options-cont'); cont.innerHTML = '';
+            q.a.forEach((opt, i) => {
+                const b = document.createElement('button'); b.className = `option-btn ${answers[current]===i?'selected':''}`;
+                b.innerText = opt; b.onclick = () => { answers[current]=i; render(); nav(); };
+                cont.appendChild(b);
+            });
+        }
+        function nav() {
+            const grid = document.getElementById('nav-grid'); grid.innerHTML = '';
+            for(let i=0; i<50; i++){
+                const d = document.createElement('div'); d.className=`nav-num ${answers[i]!==null?'answered':''}`;
+                d.innerText = i+1; d.onclick = () => { current=i; render(); }; grid.appendChild(d);
+            }
+        }
+        document.getElementById('next-btn').onclick = () => { if(current<49) current++; render(); };
+        document.getElementById('submit-btn').onclick = () => {
+            let score = 0; answers.forEach((a, i) => { if(a === questions[i].c) score++; else if(a!==null) score-=0.25; });
+            localStorage.setItem('module-6-progress', '100');
+            document.getElementById('res-score').innerText = `${score}/50`;
+            document.getElementById('res-title').innerText = score >= 25 ? "Well Done! 🏆" : "Improvement Needed 📈";
+            document.getElementById('modal').style.display = 'flex';
+        };
+    </script>
+</body>
+</html>

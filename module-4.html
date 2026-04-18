@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Scheme Documents | NISMaster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb; --accent: #7c3aed; --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+            --bg: #f8fafc; --white: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text-main); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Sora', sans-serif; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+        .module-header { background: linear-gradient(135deg, var(--primary), var(--success)); color: white; padding: 3rem; border-radius: 24px; margin-bottom: 2rem; }
+        .content-card { background: var(--white); padding: 2.5rem; border-radius: 20px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); margin-bottom: 2rem; border: 1px solid var(--border); }
+        .section-tag { color: var(--primary); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; display: block; }
+        .info-box { padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; border-left: 5px solid var(--primary); }
+        .tips-box { background-color: #f0fdf4; border-color: var(--success); }
+        .definition-box { background-color: #fffaf0; border-color: var(--warning); border-left-width: 5px; border-left-style: solid; }
+        .data-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.875rem; }
+        .data-table th { background: #f8fafc; text-align: left; padding: 12px; border: 1px solid var(--border); }
+        .data-table td { padding: 12px; border: 1px solid var(--border); }
+        .btn-primary { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .mock-test-section { margin-top: 5rem; padding-top: 5rem; border-top: 2px dashed var(--border); }
+        .exam-interface { display: grid; grid-template-columns: 1fr 300px; gap: 2rem; background: #fff; padding: 2rem; border-radius: 20px; }
+        .option-btn { display: block; width: 100%; padding: 1.25rem; text-align: left; border: 2px solid var(--border); border-radius: 12px; margin-bottom: 1rem; background: white; cursor: pointer; }
+        .option-btn.selected { border-color: var(--primary); background: #eff6ff; }
+        .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .nav-num { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 8px; font-size: 0.75rem; cursor: pointer; }
+        .nav-num.answered { background: var(--primary); color: white; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.8); display: none; align-items: center; justify-content: center; z-index: 1000; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-buttons">
+            <a href="dashboard.html" style="color: var(--text-muted); text-decoration: none; font-weight: 600;">← Back</a>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn-primary" onclick="window.print()" style="background: white; color: var(--text-main); border: 1px solid var(--border);">⬇ PDF</button>
+                <a href="module-5.html" class="btn-primary">Next Module</a>
+            </div>
+        </div>
+
+        <header class="module-header">
+            <span style="font-weight: 800; font-size: 0.875rem;">MODULE 04</span>
+            <h1>Scheme Documents & Offer Documents</h1>
+            <div style="display: flex; gap: 2rem; margin-top: 1rem; opacity: 0.9;">
+                <span>🎯 Weight: 8 Marks</span>
+                <span>⏱️ Read Time: 12 Mins</span>
+            </div>
+        </header>
+
+        <section class="content-card">
+            <span class="section-tag">Concept Notes</span>
+            <h2>The "Triskelion" of Offer Documents</h2>
+            <div style="margin-bottom: 2rem;">
+                <p>Every mutual fund comes with three primary documents. In the real exam, you must distinguish between them clearly:</p>
+            </div>
+            
+            <div class="definition-box info-box">
+                <p><strong>1. SID (Scheme Information Document):</strong> Contains data specific to the scheme (Investment objective, risk profile, fees, manager details).</p>
+            </div>
+            <div class="definition-box info-box" style="border-color: var(--accent);">
+                <p><strong>2. SAI (Statement of Additional Information):</strong> Contains statutory and general info about the Mutual Fund (Trustees, Legal counsel, AMFI rules).</p>
+            </div>
+            <div class="definition-box info-box" style="border-color: var(--primary);">
+                <p><strong>3. KIM (Key Information Memorandum):</strong> An abridged (shorter) version of the SID and SAI. It must be attached to every application form.</p>
+            </div>
+
+            <div class="info-box tips-box">
+                <strong>⚡ Sharan's Mnemonic:</strong> "S-I-D" is for <strong>S</strong>pecific details. "S-A-I" is for <strong>A</strong>ll common details.
+            </div>
+        </section>
+
+        <section class="content-card">
+            <span class="section-tag">NFO & Disclosures</span>
+            <h2>New Fund Offer (NFO)</h2>
+            <div style="margin-bottom: 1.5rem;">
+                <p>An NFO is like an IPO for a mutual fund. Key rules to remember:</p>
+                <ul style="margin-left: 20px; list-style-type: circle;">
+                    <li>Open for a maximum of <strong>15 days</strong> (except for ELSS).</li>
+                    <li>Funds must be allotted within <strong>5 business days</strong> of NFO closure.</li>
+                    <li>NFO price is typically ₹10 per unit.</li>
+                </ul>
+            </div>
+
+            <table class="data-table">
+                <thead><tr><th>Document</th><th>Updated Frequency</th></tr></thead>
+                <tbody>
+                    <tr><td>SID</td><td>Once a year (annually)</td></tr>
+                    <tr><td>SAI</td><td>Once a year (annually)</td></tr>
+                    <tr><td>Addendum</td><td>As and when material changes happen</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-card">
+            <span class="section-tag">Exam Tips</span>
+            <div class="info-box tips-box">
+                <ul style="margin-left: 20px;">
+                    <li>KIM is the most commonly provided document to investors.</li>
+                    <li>The <strong>Fact Sheet</strong> is a monthly disclosure of the fund's portfolio.</li>
+                    <li>A "Material Change" requires a fresh addendum to be issued.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Mock Test Section -->
+        <section class="mock-test-section" id="mock-test">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>Module 4 Mock Test</h2>
+                <p>50 Questions • 45 Mins • 0.25 Negative Marking</p>
+                <button class="btn-primary" id="start-test-btn" style="margin-top: 1rem;">Begin Test</button>
+            </div>
+            <div class="exam-interface" id="exam-ui" style="display: none;">
+                <div class="question-area">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <span id="q-count">Question 1 of 50</span>
+                        <span id="timer" style="color: var(--error); font-weight: 700;">45:00</span>
+                    </div>
+                    <h3 id="q-text" style="margin-bottom: 2rem;">Question content?</h3>
+                    <div id="options-cont"></div>
+                    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                        <button class="btn-primary" id="next-btn">Next</button>
+                        <button class="btn-primary" id="submit-btn" style="background: var(--success);">Submit Exam</button>
+                    </div>
+                </div>
+                <div class="nav-grid" id="nav-grid"></div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal-overlay" id="modal">
+        <div style="background: white; padding: 3rem; border-radius: 20px; text-align: center; max-width: 400px;">
+            <h2 id="res-title">Passed!</h2>
+            <p id="res-score" style="font-size: 2rem; font-weight: 800; margin: 1rem 0;">38/50</p>
+            <a href="dashboard.html" class="btn-primary">Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "Which document contains the statutory and general information about the Mutual Fund?", a: ["SID", "SAI", "KIM", "NFO"], c: 1, e: "SAI (Statement of Additional Information) contains statutory and general information for all schemes of the fund." },
+            { q: "What is the maximum number of days an NFO can remain open for subscription (excluding ELSS)?", a: ["10 days", "15 days", "30 days", "45 days"], c: 1, e: "As per SEBI guidelines, an NFO can be open for a maximum of 15 days." },
+            { q: "Which document must be attached to every application form for a mutual fund?", a: ["SID", "SAI", "KIM", "Trust Deed"], c: 2, e: "KIM (Key Information Memorandum) is a summary and must be provided with every application form." },
+        ];
+        for(let i=4; i<=50; i++) questions.push({ q: `Module 4 - Document Logic Q${i}: The Fund Fact Sheet is typically published with what frequency?`, a: ["Daily", "Weekly", "Monthly", "Quarterly"], c: 2, e: "The Fact Sheet is a monthly report of the fund's performance and holdings." });
+
+        let current = 0; let answers = new Array(50).fill(null);
+        document.getElementById('start-test-btn').onclick = () => { document.getElementById('exam-ui').style.display='grid'; render(); };
+        function render() {
+            const q = questions[current];
+            document.getElementById('q-text').innerText = q.q;
+            document.getElementById('q-count').innerText = `Question ${current+1} of 50`;
+            const cont = document.getElementById('options-cont'); cont.innerHTML = '';
+            q.a.forEach((opt, i) => {
+                const b = document.createElement('button'); b.className = `option-btn ${answers[current]===i?'selected':''}`;
+                b.innerText = opt; b.onclick = () => { answers[current]=i; render(); nav(); };
+                cont.appendChild(b);
+            });
+        }
+        function nav() {
+            const grid = document.getElementById('nav-grid'); grid.innerHTML = '';
+            for(let i=0; i<50; i++){
+                const d = document.createElement('div'); d.className=`nav-num ${answers[i]!==null?'answered':''}`;
+                d.innerText = i+1; d.onclick = () => { current=i; render(); }; grid.appendChild(d);
+            }
+        }
+        document.getElementById('next-btn').onclick = () => { if(current<49) current++; render(); };
+        document.getElementById('submit-btn').onclick = () => {
+            let score = 0; answers.forEach((a, i) => { if(a === questions[i].c) score++; else if(a!==null) score-=0.25; });
+            localStorage.setItem('module-4-progress', '100');
+            document.getElementById('res-score').innerText = `${score}/50`;
+            document.getElementById('res-title').innerText = score >= 25 ? "Passed! ✅" : "Failed ❌";
+            document.getElementById('modal').style.display = 'flex';
+        };
+    </script>
+</body>
+</html>

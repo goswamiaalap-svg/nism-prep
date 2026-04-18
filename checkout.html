@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | NISMaster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --accent: #7c3aed;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text-main); line-height: 1.6; }
+
+        .header { background: white; border-bottom: 1px solid var(--border); padding: 1.5rem 0; text-align: center; }
+        .logo { font-family: 'Sora', sans-serif; font-size: 1.5rem; color: var(--primary); text-decoration: none; font-weight: 800; }
+
+        .container { max-width: 1000px; margin: 4rem auto; padding: 0 1.5rem; display: grid; grid-template-columns: 1fr 380px; gap: 3rem; }
+
+        .main-card { background: white; border-radius: 24px; padding: 2.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .summary-card { background: white; border-radius: 24px; padding: 2rem; border: 1px solid var(--border); height: fit-content; }
+
+        h2 { font-family: 'Sora', sans-serif; margin-bottom: 1.5rem; }
+        .section-title { font-size: 0.875rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; display: block; }
+
+        .plan-selector { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; }
+        .plan-item { padding: 1.5rem; border: 2px solid var(--border); border-radius: 16px; cursor: pointer; transition: all 0.2s; position: relative; }
+        .plan-item:hover { border-color: var(--primary); }
+        .plan-item.active { border-color: var(--primary); background: #eff6ff; }
+        .plan-item .dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); position: absolute; top: 1.5rem; right: 1.5rem; }
+        .plan-item.active .dot { background: var(--primary); border-color: var(--primary); }
+
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; }
+        input { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 1rem; }
+        input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37,99,235,0.1); }
+
+        .coupon-box { display: flex; gap: 0.5rem; margin-top: 1rem; }
+        .btn { padding: 12px 24px; border-radius: 12px; font-weight: 700; border: none; cursor: pointer; font-family: inherit; transition: all 0.2s; width: 100%; }
+        .btn-primary { background: var(--primary); color: white; margin-top: 1.5rem; font-size: 1.125rem; }
+        .btn-secondary { background: #f1f5f9; color: var(--text-main); width: fit-content; }
+
+        .totals-row { display: flex; justify-content: space-between; margin-bottom: 0.75rem; }
+        .total-final { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1rem; font-size: 1.25rem; font-weight: 800; }
+
+        /* Payment Logic UI */
+        #payment-processing { display: none; text-align: center; }
+        .spinner { width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 2rem auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        @media (max-width: 800px) { .container { grid-template-columns: 1fr; } .summary-card { order: -1; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">NISMaster 🎓</a>
+    </header>
+
+    <div class="container">
+        <div class="main-card">
+            <div id="checkout-form">
+                <span class="section-title">Step 1 — Choose your access</span>
+                <div class="plan-selector">
+                    <div class="plan-item active" onclick="selectPlan(399, 'Professional')">
+                        <div class="dot"></div>
+                        <h4 style="margin-bottom: 4px;">Professional Plan (30 Days)</h4>
+                        <p style="font-size: 0.875rem; color: var(--text-muted);">Standard full access</p>
+                        <div style="font-weight: 800; margin-top: 8px;">₹399.00</div>
+                    </div>
+                    <div class="plan-item" onclick="selectPlan(549, 'Expert')">
+                        <div class="dot"></div>
+                        <h4 style="margin-bottom: 4px;">Expert Plan (90 Days)</h4>
+                        <p style="font-size: 0.875rem; color: var(--text-muted);">Long-term prep with support</p>
+                        <div style="font-weight: 800; margin-top: 8px;">₹549.00</div>
+                    </div>
+                </div>
+
+                <span class="section-title">Step 2 — Contact Details</span>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number (for WhatsApp Updates)</label>
+                    <input type="tel" placeholder="+91 99999 99999">
+                </div>
+
+                <button class="btn btn-primary" onclick="startPayment()">Pay Securely with Razorpay</button>
+            </div>
+
+            <div id="payment-processing">
+                <div class="spinner"></div>
+                <h2>Verifying Payment...</h2>
+                <p style="color: var(--text-muted);">Please do not close this window or press back.</p>
+            </div>
+
+            <div id="payment-success" style="display: none; text-align: center;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+                <h2>Payment Successful!</h2>
+                <p style="margin-bottom: 2rem;">Your NISMaster Professional access is now active.</p>
+                <a href="dashboard.html" class="btn btn-primary">Go to My Dashboard</a>
+            </div>
+        </div>
+
+        <aside class="summary-card">
+            <h3 style="margin-bottom: 1.5rem;">Order Summary</h3>
+            <div class="totals-row">
+                <span id="summary-plan-name">Professional Plan</span>
+                <span id="summary-plan-price">₹399.00</span>
+            </div>
+            <div class="totals-row">
+                <span>GST (18%)</span>
+                <span id="summary-gst">₹71.82</span>
+            </div>
+            <div class="totals-row">
+                <span>Discount</span>
+                <span style="color: var(--success);">- ₹0.00</span>
+            </div>
+            <div class="coupon-box">
+                <input type="text" placeholder="Coupon Code" style="padding: 8px;">
+                <button class="btn btn-secondary" style="padding: 8px 16px;">Apply</button>
+            </div>
+            <div class="totals-row total-final">
+                <span>Total Amount</span>
+                <span id="summary-total">₹470.82</span>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 1.5rem; text-align: center;">
+                🔒 Secure SSL Encryption with Razorpay
+            </p>
+        </aside>
+    </div>
+
+    <script>
+        let currentPlan = 399;
+
+        function selectPlan(price, name) {
+            currentPlan = price;
+            document.querySelectorAll('.plan-item').forEach(p => p.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            document.getElementById('summary-plan-name').innerText = name + ' Plan';
+            document.getElementById('summary-plan-price').innerText = `₹${price.toFixed(2)}`;
+            
+            const gst = price * 0.18;
+            document.getElementById('summary-gst').innerText = `₹${gst.toFixed(2)}`;
+            document.getElementById('summary-total').innerText = `₹${(price + gst).toFixed(2)}`;
+        }
+
+        function startPayment() {
+            document.getElementById('checkout-form').style.display = 'none';
+            document.getElementById('payment-processing').style.display = 'block';
+            
+            // Simulate payment processing delay
+            setTimeout(() => {
+                document.getElementById('payment-processing').style.display = 'none';
+                document.getElementById('payment-success').style.display = 'block';
+                localStorage.setItem('nism-access', 'true');
+            }, 3000);
+        }
+
+        // Initialize from URL param if exists
+        const params = new URLSearchParams(window.location.search);
+        if(params.get('plan')) {
+            const p = parseInt(params.get('plan'));
+            if(p === 549) selectPlan(549, 'Expert');
+        }
+    </script>
+</body>
+</html>

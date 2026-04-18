@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | NISMaster — NISM V-A Preparation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --accent: #7c3aed;
+            --success: #16a34a;
+            --warning: #ca8a04;
+            --error: #dc2626;
+            --bg: #f0f4ff;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --sidebar-width: 280px;
+            --border-radius: 16px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: #0f172a;
+            color: white;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 3rem;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-link.active {
+            background-color: var(--primary);
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 2rem;
+            border-top: 1px solid #1e293b;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            padding: 2rem 3rem;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .welcome-text h1 {
+            font-size: 1.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .welcome-text p {
+            color: var(--text-muted);
+        }
+
+        .btn-final-mock {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 12px 24px;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .btn-final-mock:hover {
+            transform: scale(1.05);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .stat-card .label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .progress-ring-container {
+            position: relative;
+            width: 60px;
+            height: 60px;
+        }
+
+        /* Module Grid */
+        .section-title {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .module-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+        }
+
+        .module-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .module-title {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .module-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1.25rem;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .module-weight {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: #f1f5f9;
+            border-radius: 999px;
+            margin-bottom: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .percentage {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* SVG Icons */
+        .icon { fill: currentColor; }
+
+        @media (max-width: 1024px) {
+            .sidebar { width: 80px; padding: 2rem 1rem; }
+            .logo span, .nav-link span, .user-details { display: none; }
+            .main-content { margin-left: 80px; padding: 2rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 640px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 17L12 22L22 17" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>NIS<span>Master</span></span>
+        </a>
+        <nav class="nav-menu">
+            <ul>
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link active">
+                        <svg class="icon nav-icon" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="module-1.html" class="nav-link">
+                        <svg class="icon nav-icon" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M12 18l-8-4.36V15l8 4.36 8-4.36v-1.36L12 18z"/></svg>
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="final-mock-test.html" class="nav-link">
+                        <svg class="icon nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                        <span>Mock Tests</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <svg class="icon nav-icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>
+                        <span>Achievements</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="user-profile">
+            <div class="avatar">A</div>
+            <div class="user-details">
+                <div style="font-size: 0.875rem; font-weight: 600;">Student Portal</div>
+                <div style="font-size: 0.75rem; color: #94a3b8;">Aalap Goswami</div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <div class="welcome-text">
+                <h1>Welcome back, Aalap! 👋</h1>
+                <p>You've completed 0% of your NISM Series V-A preparation.</p>
+            </div>
+            <a href="final-mock-test.html" class="btn-final-mock">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Take Final Mock Test
+            </a>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="label">Course Progress</span>
+                <div style="display: flex; align-items: center; gap: 10px; margin-top: 4px;">
+                    <span class="value">0%</span>
+                    <div style="flex-grow: 1; height: 8px; background: #f1f5f9; border-radius: 4px; overflow: hidden;">
+                        <div id="overall-progress-bar" style="width: 0%; height: 100%; background: var(--primary);"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <span class="label">Modules Completed</span>
+                <span class="value">0 / 9</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">Avg. Mock Score</span>
+                <span class="value">N/A</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">Day Streak</span>
+                <span class="value">🔥 1 Day</span>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>NISM Series V-A Modules</h2>
+            <div style="font-size: 0.875rem; color: var(--text-muted);">9 Modules Proportional to Exam Weight</div>
+        </div>
+
+        <div class="module-grid" id="module-container">
+            <!-- Modules will be injected by JavaScript -->
+        </div>
+    </main>
+
+    <script>
+        const modules = [
+            { id: 1, title: 'Investment Landscape & Financial Goals', weight: 8 },
+            { id: 2, title: 'Concept & Role of Mutual Funds', weight: 8 },
+            { id: 3, title: 'Legal & Regulatory Framework', weight: 12 },
+            { id: 4, title: 'Scheme Documents & Offer Documents', weight: 8 },
+            { id: 5, title: 'Mutual Fund Scheme Types & Asset Classes', weight: 15 },
+            { id: 6, title: 'NAV, Pricing & Transaction Processing', weight: 12 },
+            { id: 7, title: 'Investment Plans & Investor Services', weight: 10 },
+            { id: 8, title: 'Taxation of Mutual Funds', weight: 12 },
+            { id: 9, title: 'Risk, Return, Performance & Scheme Selection', weight: 15 }
+        ];
+
+        function renderModules() {
+            const container = document.getElementById('module-container');
+            container.innerHTML = '';
+
+            modules.forEach(m => {
+                const progress = localStorage.getItem(`module-${m.id}-progress`) || 0;
+                const card = document.createElement('a');
+                card.href = `module-${m.id}.html`;
+                card.className = 'module-card';
+                card.innerHTML = `
+                    <span class="module-tag">Module ${m.id}</span>
+                    <h3 class="module-title">${m.title}</h3>
+                    <div style="flex-grow: 1;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progress}%"></div>
+                        </div>
+                        <span class="percentage">${progress}% Completed</span>
+                    </div>
+                    <div class="module-meta">
+                        <span class="module-weight">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                            Waitage: ${m.weight} Marks
+                        </span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary)"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            updateOverallProgress();
+        }
+
+        function updateOverallProgress() {
+            let totalProgress = 0;
+            modules.forEach(m => {
+                totalProgress += parseInt(localStorage.getItem(`module-${m.id}-progress`) || 0);
+            });
+            const avg = Math.round(totalProgress / modules.length);
+            document.getElementById('overall-progress-bar').style.width = `${avg}%`;
+            document.querySelector('.welcome-text p').innerText = `You've completed ${avg}% of your NISM Series V-A preparation.`;
+            document.querySelectorAll('.stat-card .value')[0].innerText = `${avg}%`;
+            
+            const completedCount = modules.filter(m => (localStorage.getItem(`module-${m.id}-progress`) || 0) == 100).length;
+            document.querySelectorAll('.stat-card .value')[1].innerText = `${completedCount} / 9`;
+        }
+
+        document.addEventListener('DOMContentLoaded', renderModules);
+    </script>
+</body>
+</html>

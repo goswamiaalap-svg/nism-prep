@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Legal & Regulatory Framework | NISMaster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb; --accent: #7c3aed; --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+            --bg: #f8fafc; --white: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        @media print { .no-print { display: none !important; } }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text-main); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Sora', sans-serif; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+        .module-header { background: linear-gradient(135deg, #1e293b, var(--primary)); color: white; padding: 3rem; border-radius: 24px; margin-bottom: 2rem; }
+        .content-card { background: var(--white); padding: 2.5rem; border-radius: 20px; box-shadow: var(--card-shadow); margin-bottom: 2rem; border: 1px solid var(--border); }
+        .section-tag { color: var(--primary); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; display: block; }
+        .info-box { padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; border-left: 5px solid var(--primary); }
+        .tips-box { background-color: #f0fdf4; border-color: var(--success); }
+        .data-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.875rem; }
+        .data-table th { background: #f8fafc; text-align: left; padding: 12px; border: 1px solid var(--border); }
+        .data-table td { padding: 12px; border: 1px solid var(--border); }
+        .btn-primary { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .mock-test-section { margin-top: 5rem; padding-top: 5rem; border-top: 2px dashed var(--border); }
+        .exam-interface { display: grid; grid-template-columns: 1fr 300px; gap: 2rem; background: #fff; padding: 2rem; border-radius: 20px; }
+        .option-btn { display: block; width: 100%; padding: 1.25rem; text-align: left; border: 2px solid var(--border); border-radius: 12px; margin-bottom: 1rem; background: white; cursor: pointer; }
+        .option-btn.selected { border-color: var(--primary); background: #eff6ff; }
+        .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .nav-num { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 8px; font-size: 0.75rem; cursor: pointer; }
+        .nav-num.answered { background: var(--primary); color: white; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.8); display: none; align-items: center; justify-content: center; z-index: 1000; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-buttons no-print">
+            <a href="dashboard.html" style="color: var(--text-muted); text-decoration: none; font-weight: 600;">← Back</a>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn-primary" onclick="window.print()" style="background: white; color: var(--text-main); border: 1px solid var(--border);">⬇ PDF</button>
+                <a href="module-4.html" class="btn-primary">Next Module</a>
+            </div>
+        </div>
+
+        <header class="module-header">
+            <span style="font-weight: 800; font-size: 0.875rem;">MODULE 03</span>
+            <h1>Legal & Regulatory Framework</h1>
+            <div style="display: flex; gap: 2rem; margin-top: 1rem; opacity: 0.9;">
+                <span>🎯 Weight: 12 Marks (High)</span>
+                <span>⏱️ Read Time: 18 Mins</span>
+            </div>
+        </header>
+
+        <section class="content-card">
+            <span class="section-tag">Concept Notes</span>
+            <h2>Who Regulates What?</h2>
+            <div style="margin-bottom: 2rem;">
+                <p><strong>SEBI (Securities & Exchange Board of India):</strong> The primary regulator of Mutual Funds in India. It protects investors and promotes the development of the securities market.</p>
+                <p><strong>AMFI (Association of Mutual Funds in India):</strong> A self-regulatory body like a trade association. It sets ethical standards and manages distributor registrations (ARN).</p>
+            </div>
+            
+            <div class="info-box tips-box">
+                <strong>⚡ Exam Critical:</strong> An AMC (Asset Management Company) must have a minimum net worth of <strong>₹50 Crore</strong>. This is a very common question.
+            </div>
+        </section>
+
+        <section class="content-card">
+            <span class="section-tag">Key Compliance Rules</span>
+            <h2>The "20-25" Rule</h2>
+            <div style="background: #f1f5f9; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                <p>Every Mutual Fund scheme must follow these two liquidity and concentration rules:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Minimum <strong>20 investors</strong> per scheme.</li>
+                    <li>No single investor can hold more than <strong>25%</strong> of the total corpus.</li>
+                </ul>
+            </div>
+
+            <table class="data-table">
+                <thead><tr><th>Requirement</th><th>Details</th></tr></thead>
+                <tbody>
+                    <tr><td>EUIN</td><td>Employee Unique Identification Number - Mandatory for every individual distributor.</td></tr>
+                    <tr><td>ARN</td><td>AMFI Registration Number - Required for the distributor entity.</td></tr>
+                    <tr><td>FATCA</td><td>Foreign Account Tax Compliance Act - Disclosure for US-based income.</td></tr>
+                    <tr><td>KYC</td><td>Know Your Customer - Mandatory for all investors.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-card">
+            <span class="section-tag">Exam Tips</span>
+            <div class="info-box tips-box">
+                <ul style="margin-left: 20px;">
+                    <li><strong>SEBI Regulations 1996</strong> are the primary rules governing Mutual Funds.</li>
+                    <li>The <strong>Trust Deed</strong> is the document that establishes the relationship between Sponsor and Trustees.</li>
+                    <li>Due Diligence is mandatory for distributors.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Mock Test Section -->
+        <section class="mock-test-section" id="mock-test">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>Module 3 Mock Test (High Weightage)</h2>
+                <p>50 Questions • 45 Mins • 0.25 Negative Marking</p>
+                <button class="btn-primary" id="start-test-btn" style="margin-top: 1rem;">Begin Test</button>
+            </div>
+            <div class="exam-interface" id="exam-ui" style="display: none;">
+                <div class="question-area">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <span id="q-count">Question 1 of 50</span>
+                        <span id="timer" style="color: var(--error); font-weight: 700;">45:00</span>
+                    </div>
+                    <h3 id="q-text" style="margin-bottom: 2rem;">Question content?</h3>
+                    <div id="options-cont"></div>
+                    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                        <button class="btn-primary" id="next-btn">Next</button>
+                        <button class="btn-primary" id="submit-btn" style="background: var(--success);">Final Submit</button>
+                    </div>
+                </div>
+                <div class="nav-grid" id="nav-grid"></div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal-overlay" id="modal">
+        <div style="background: white; padding: 3rem; border-radius: 20px; text-align: center; max-width: 400px;">
+            <h2 id="res-title">Passed!</h2>
+            <p id="res-score" style="font-size: 2rem; font-weight: 800; margin: 1rem 0;">45/50</p>
+            <a href="dashboard.html" class="btn-primary">Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "What is the minimum net worth requirement for an AMC to operate in India?", a: ["₹10 Crore", "₹50 Crore", "₹100 Crore", "No limit"], c: 1, e: "As per SEBI regulations, the AMC must maintain a minimum net worth of ₹50 Crore." },
+            { q: "Which body is responsible for providing the ARN (registration) to distributors?", a: ["SEBI", "RBI", "AMFI", "NISM"], c: 2, e: "AMFI (Association of Mutual Funds in India) issues the ARN." },
+            { q: "What is the '20-25' rule in a Mutual Fund scheme?", a: ["Min 20 schemes, Max 25 investors", "Min 20 investors, Max 25% holding per investor", "20% tax, 25% penalty", "No such rule exists"], c: 1, e: "A single scheme must have at least 20 investors and no single investor can hold more than 25% of the AUM." },
+        ];
+        for(let i=4; i<=50; i++) questions.push({ q: `Module 3 - Legal Logic Q${i}: Regarding EUIN, who must mention it on the application form?`, a: ["The investor", "The Fund Manager", "The sales individual/employee", "The SEBI Chairman"], c: 2, e: "EUIN ensures transparency and tracks the specific individual who sold the fund." });
+
+        let current = 0; let answers = new Array(50).fill(null);
+        document.getElementById('start-test-btn').onclick = () => { document.getElementById('exam-ui').style.display='grid'; render(); };
+        function render() {
+            const q = questions[current];
+            document.getElementById('q-text').innerText = q.q;
+            document.getElementById('q-count').innerText = `Question ${current+1} of 50`;
+            const cont = document.getElementById('options-cont'); cont.innerHTML = '';
+            q.a.forEach((opt, i) => {
+                const b = document.createElement('button'); b.className = `option-btn ${answers[current]===i?'selected':''}`;
+                b.innerText = opt; b.onclick = () => { answers[current]=i; render(); nav(); };
+                cont.appendChild(b);
+            });
+        }
+        function nav() {
+            const grid = document.getElementById('nav-grid'); grid.innerHTML = '';
+            for(let i=0; i<50; i++){
+                const d = document.createElement('div'); d.className=`nav-num ${answers[i]!==null?'answered':''}`;
+                d.innerText = i+1; d.onclick = () => { current=i; render(); }; grid.appendChild(d);
+            }
+        }
+        document.getElementById('next-btn').onclick = () => { if(current<49) current++; render(); };
+        document.getElementById('submit-btn').onclick = () => {
+            let score = 0; answers.forEach((a, i) => { if(a === questions[i].c) score++; else if(a!==null) score-=0.25; });
+            localStorage.setItem('module-3-progress', '100');
+            document.getElementById('res-score').innerText = `${score}/50`;
+            document.getElementById('res-title').innerText = score >= 25 ? "Passed! ✅" : "Failed ❌";
+            document.getElementById('modal').style.display = 'flex';
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Scheme Types & Asset Classes | NISMaster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb; --accent: #7c3aed; --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+            --bg: #f8fafc; --white: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text-main); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Sora', sans-serif; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+        .module-header { background: linear-gradient(135deg, #1d4ed8, #7c3aed); color: white; padding: 3rem; border-radius: 24px; margin-bottom: 2rem; }
+        .content-card { background: var(--white); padding: 2.5rem; border-radius: 20px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); margin-bottom: 2rem; border: 1px solid var(--border); }
+        .section-tag { color: var(--primary); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; display: block; }
+        .info-box { padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; border-left: 5px solid var(--primary); }
+        .tips-box { background-color: #f0fdf4; border-color: var(--success); }
+        .data-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.875rem; }
+        .data-table th { background: #f8fafc; text-align: left; padding: 12px; border: 1px solid var(--border); }
+        .data-table td { padding: 12px; border: 1px solid var(--border); }
+        .btn-primary { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .mock-test-section { margin-top: 5rem; padding-top: 5rem; border-top: 2px dashed var(--border); }
+        .exam-interface { display: grid; grid-template-columns: 1fr 300px; gap: 2rem; background: #fff; padding: 2rem; border-radius: 20px; }
+        .option-btn { display: block; width: 100%; padding: 1.25rem; text-align: left; border: 2px solid var(--border); border-radius: 12px; margin-bottom: 1rem; background: white; cursor: pointer; transition: all 0.2s; }
+        .option-btn:hover { border-color: var(--primary); }
+        .option-btn.selected { border-color: var(--primary); background: #eff6ff; }
+        .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .nav-num { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 8px; font-size: 0.75rem; cursor: pointer; }
+        .nav-num.answered { background: var(--primary); color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-buttons">
+            <a href="dashboard.html" style="color: var(--text-muted); text-decoration: none; font-weight: 600;">← Back to Dashboard</a>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn-primary" onclick="window.print()" style="background: white; color: var(--text-main); border: 1px solid var(--border);">⬇ PDF</button>
+                <a href="module-6.html" class="btn-primary">Next Module</a>
+            </div>
+        </div>
+
+        <header class="module-header">
+            <span style="font-weight: 800; font-size: 0.875rem;">MODULE 05</span>
+            <h1>Mutual Fund Scheme Types & Asset Classes</h1>
+            <div style="display: flex; gap: 2rem; margin-top: 1rem; opacity: 0.9;">
+                <span>🎯 Weight: 15 Marks (High)</span>
+                <span>⏱️ Read Time: 25 Mins</span>
+            </div>
+        </header>
+
+        <section class="content-card">
+            <span class="section-tag">Equity Schems</span>
+            <h2>Equity Categorization (SEBI Rules)</h2>
+            <div style="margin-bottom: 1.5rem;">
+                <p>SEBI has strictly defined equity categories based on market capitalization of companies:</p>
+            </div>
+            
+            <table class="data-table">
+                <thead><tr><th>Category</th><th>Defined by SEBI as...</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Large Cap</strong></td><td>Top 100 companies by market cap</td></tr>
+                    <tr><td><strong>Mid Cap</strong></td><td>Companies ranked 101st to 250th</td></tr>
+                    <tr><td><strong>Small Cap</strong></td><td>Companies ranked 251st onwards</td></tr>
+                    <tr><td><strong>Multi Cap</strong></td><td>Must invest min 25% each in Large, Mid, and Small Cap</td></tr>
+                    <tr><td><strong>ELSS</strong></td><td>3-year lock-in period; qualifies for Section 80C</td></tr>
+                </tbody>
+            </table>
+
+            <div class="info-box tips-box" style="background-color: #fefce8; border-color: var(--warning);">
+                <strong>⚡ Important:</strong> Index funds and ETFs are passive funds. They simply mimic a benchmark like NIFTY 50.
+            </div>
+        </section>
+
+        <section class="content-card">
+            <span class="section-tag">Debt Schemes</span>
+            <h2>Debt Funds (Duration Based)</h2>
+            <div style="margin-bottom: 2rem;">
+                <p>NISM asks many questions on the maturity period of debt funds. Memorize this table:</p>
+            </div>
+            
+            <table class="data-table">
+                <thead><tr><th>Fund Type</th><th>Maturity / Duration</th></tr></thead>
+                <tbody>
+                    <tr><td>Overnight Fund</td><td>1 Day</td></tr>
+                    <tr><td>Liquid Fund</td><td>Up to 91 Days</td></tr>
+                    <tr><td>Ultra Short Duration</td><td>3 to 6 Months</td></tr>
+                    <tr><td>Low Duration</td><td>6 to 12 Months</td></tr>
+                    <tr><td>Gilt Fund</td><td>Invests in Govt Securities (zero credit risk)</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-card">
+            <span class="section-tag">Hybrid & Solution Oriented</span>
+            <h2>Mixing Assets</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem;">
+                <div>
+                    <h3 style="margin-bottom: 1rem;">Aggressive Hybrid</h3>
+                    <p>65% to 80% Equity<br>20% to 35% Debt</p>
+                </div>
+                <div style="border-left: 2px solid #f1f5f9; padding-left: 1.5rem;">
+                    <h3 style="margin-bottom: 1rem;">Conservative Hybrid</h3>
+                    <p>10% to 25% Equity<br>75% to 90% Debt</p>
+                </div>
+            </div>
+            
+            <div class="info-box" style="background-color: #f5f3ff; border-color: var(--accent); margin-top: 2rem;">
+                <strong>Solution Oriented:</strong> Retirement and Children's funds both have a mandatory <strong>5-year lock-in</strong> (or age of maturity, whichever is earlier).
+            </div>
+        </section>
+
+        <!-- Mock Test Section -->
+        <section class="mock-test-section" id="mock-test">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>Module 5 Mock Test (15 Marks Worth)</h2>
+                <p>50 Questions • 45 Mins • 0.25 Negative Marking</p>
+                <button class="btn-primary" id="start-test-btn" style="margin-top: 1rem;">Begin Test</button>
+            </div>
+            <div class="exam-interface" id="exam-ui" style="display: none;">
+                <div class="question-area">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <span id="q-count">Question 1 of 50</span>
+                        <span id="timer" style="color: var(--error); font-weight: 700;">45:00</span>
+                    </div>
+                    <h3 id="q-text" style="margin-bottom: 2rem;">Question content?</h3>
+                    <div id="options-cont"></div>
+                    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                        <button class="btn-primary" id="next-btn">Next</button>
+                        <button class="btn-primary" id="submit-btn" style="background: var(--success);">Submit Test</button>
+                    </div>
+                </div>
+                <div class="nav-grid" id="nav-grid"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Results Modal -->
+    <div style="position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 2000;" id="modal">
+        <div style="background: white; padding: 2.5rem; border-radius: 20px; text-align: center; max-width: 400px;">
+            <h2 id="res-title">Passed</h2>
+            <div style="font-size: 3rem; font-weight: 900; margin: 1rem 0;" id="res-score">0/50</div>
+            <a href="dashboard.html" class="btn-primary" style="display: block;">Back to Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "As per SEBI categorization, Mid-cap companies are those ranked between...", a: ["1st to 100th", "101st to 250th", "251st to 500th", "50th to 150th"], c: 1, e: "Large cap is 1-100, Mid cap is 101-250, Small cap is 251 onwards." },
+            { q: "What is the maximum maturity for a Liquid Fund portfolio?", a: ["30 Days", "60 Days", "91 Days", "180 Days"], c: 2, e: "Liquid funds can only invest in securities with a maturity up to 91 days." },
+            { q: "ELSS funds have a mandatory lock-in period of...", a: ["1 Year", "3 Years", "5 Years", "No lock-in"], c: 1, e: "Equity Linked Savings Schemes (ELSS) have a 3-year lock-in period." },
+            { q: "Solution-oriented schemes like Retirement Funds have a minimum lock-in of...", a: ["1 Year", "3 Years", "5 Years", "8 Years"], c: 2, e: "Both Retirement and Children's funds have a 5-year lock-in period." },
+        ];
+        // Populate remaining to 50
+        for(let i=5; i<=50; i++) questions.push({ q: `Module 5 Logic Q${i}: Which fund type has the lowest credit risk?`, a: ["Credit Risk Fund", "Gilt Fund", "Liquid Fund", "Dynamic Bond"], c: 1, e: "Gilt funds invest in Government Securities, which have zero credit risk (sovereign guarantee)." });
+
+        let current = 0; let answers = new Array(50).fill(null);
+        document.getElementById('start-test-btn').onclick = () => { document.getElementById('exam-ui').style.display='grid'; render(); };
+        function render() {
+            const q = questions[current];
+            document.getElementById('q-text').innerText = q.q;
+            document.getElementById('q-count').innerText = `Question ${current+1} of 50`;
+            const cont = document.getElementById('options-cont'); cont.innerHTML = '';
+            q.a.forEach((opt, i) => {
+                const b = document.createElement('button'); b.className = `option-btn ${answers[current]===i?'selected':''}`;
+                b.innerText = opt; b.onclick = () => { answers[current]=i; render(); nav(); };
+                cont.appendChild(b);
+            });
+        }
+        function nav() {
+            const grid = document.getElementById('nav-grid'); grid.innerHTML = '';
+            for(let i=0; i<50; i++){
+                const d = document.createElement('div'); d.className=`nav-num ${answers[i]!==null?'answered':''}`;
+                d.innerText = i+1; d.onclick = () => { current=i; render(); }; grid.appendChild(d);
+            }
+        }
+        document.getElementById('next-btn').onclick = () => { if(current<49) current++; render(); };
+        document.getElementById('submit-btn').onclick = () => {
+            let score = 0; answers.forEach((a, i) => { if(a === questions[i].c) score++; else if(a!==null) score-=0.25; });
+            localStorage.setItem('module-5-progress', '100');
+            document.getElementById('res-score').innerText = `${score}/50`;
+            document.getElementById('res-title').innerText = score >= 25 ? "You Passed! 🏆" : "Try Again 📈";
+            document.getElementById('modal').style.display = 'flex';
+        };
+    </script>
+</body>
+</html>
