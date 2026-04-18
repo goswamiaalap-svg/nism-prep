@@ -20,6 +20,15 @@
 - ✅ **PWA mobile app** — install on Android/iOS, works offline
 - ✅ **Gamification** — daily streaks, badges, leaderboard, XP points
 
+## 🚀 Project Philosophy: From Basics to Certification
+
+**NISMaster** is built for students who are starting from absolute zero. We don't just provide questions; we provide the foundation needed to understand the Indian financial markets.
+
+### 📚 The "Basics-First" Approach:
+- **Concept Over Memorization**: Every practice question comes with a "Why this is correct" explanation to build core knowledge.
+- **Visual Learning**: Integrated YouTube lectures mapped to specific chapters within the dashboard.
+- **Smart Difficulty Scaling**: Practice tests start with fundamental concepts and gradually move toward complex case studies (Series XV/XA).
+
 ---
 
 ## 🏗️ Tech Stack
@@ -46,8 +55,8 @@
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/yourusername/nismmaster.git
-cd nismmaster/nism-prep
+git clone https://github.com/goswamiaalap-svg/nism-prep.git
+cd nism-prep
 npm install
 ```
 
